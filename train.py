@@ -33,7 +33,7 @@ def train(model, dataset, **kwargs):
             data = data.to(device)
             optimizer.zero_grad()
 
-            num_buffer_samples = int(buffer_size * buffer_prob)
+            num_buffer_samples = int(batch_size * buffer_prob)
             buffer_samples = buffer[torch.randperm(buffer_size)[:num_buffer_samples]]
             x_i = torch.randn_like(data).to(device)
             x_i[:num_buffer_samples] = buffer_samples
